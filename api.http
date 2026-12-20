@@ -1,0 +1,29 @@
+### Criar uma Order (REST)
+POST http://localhost:8000/order
+Content-Type: application/json
+
+{
+  "id": "1",
+  "price": 10.5,
+  "tax": 2.0
+}
+
+### Listar Orders (REST)
+GET http://localhost:8000/order
+
+### Criar uma Order (GraphQL - http://localhost:8080/query)
+# {
+#   "query": "mutation { createOrder(input: {id: \"2\", Price: 20.0, Tax: 3.0}) { id Price Tax FinalPrice } }"
+# }
+
+### Listar Orders (GraphQL - http://localhost:8080/query)
+# {
+#   "query": "{ listOrders { id Price Tax FinalPrice } }"
+# }
+
+### gRPC (porta 50051)
+# evans --path internal/infra/grpc/protofiles/order.proto --port 50051 repl
+# package pb
+# service OrderService
+# call CreateOrder   # {"id": "3", "price": 5.0, "tax": 1.0}
+# call ListOrders    # {}
